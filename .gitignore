@@ -1,3 +1,21 @@
+# Environment and secrets
+.env
+.env.local
+.env.production
+
+# SQLite database
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+prisma/dev.db*
+
+# Pi agent compiled output
+pi-agent/dist/
+
+# Content uploads (runtime data, not source)
+server/content/
+
 # Logs
 logs
 *.log

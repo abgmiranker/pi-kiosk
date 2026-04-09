@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Device {
+  id                 String    @id
+  name               String
+  hostname           String
+  ipAddress          String?
+  macAddress         String?
+  lastSeen           DateTime?
+  assignedPlaylist   Playlist? @relation(fields: [assignedPlaylistId], references: [id])
+  assignedPlaylistId String?
+  createdAt          DateTime  @default(now())
+}
+
+model ContentItem {
+  id            String         @id @default(cuid())
+  name          String
+  type          String
+  path          String
+  createdAt     DateTime       @default(now())
+  playlistItems PlaylistItem[]
+}
+
+model Playlist {
+  id        String         @id @default(cuid())
+  name      String
+  createdAt DateTime       @default(now())
+  items     PlaylistItem[]
+  devices   Device[]
+}
+
+model PlaylistItem {
+  id              String      @id @default(cuid())
+  playlist        Playlist    @relation(fields: [playlistId], references: [id], onDelete: Cascade)
+  playlistId      String
+  contentItem     ContentItem @relation(fields: [contentItemId], references: [id], onDelete: Cascade)
+  contentItemId   String
+  durationSeconds Int         @default(10)
+  order           Int
+}

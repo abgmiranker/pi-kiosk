@@ -1,0 +1,14 @@
+{
+  "name": "pi-kiosk",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "pi-agent"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=server",
+    "build:server": "npm run build --workspace=server",
+    "build:agent": "npm run build --workspace=pi-agent"
+  }
+}

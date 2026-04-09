@@ -4,28 +4,28 @@ overview: Build a self-hosted digital signage system with a Node.js/Next.js cont
 todos:
   - id: scaffold-monorepo
     content: "Scaffold monorepo: npm workspaces root package.json, server/ and pi-agent/ directories with package.json and tsconfig.json"
-    status: in_progress
+    status: completed
   - id: prisma-schema
     content: Define Prisma schema (Device, ContentItem, Playlist, PlaylistItem) and run initial migration
-    status: pending
+    status: completed
   - id: mqtt-integration
     content: "Implement MQTT integration in Next.js server: subscribe to device status topics, publish content-update and reboot commands"
-    status: pending
+    status: completed
   - id: api-routes
     content: "Implement REST API routes: devices, content upload/library, playlists, assign playlist to device"
-    status: pending
+    status: completed
   - id: display-page
     content: "Build /display/[deviceId] player page: fullscreen image/SPA renderer with MQTT.js (WebSocket transport) listener for live updates"
-    status: pending
+    status: completed
   - id: dashboard-ui
     content: "Build admin dashboard: device list with status, content library, playlist builder, assign + reboot actions"
-    status: pending
+    status: completed
   - id: pi-agent
     content: "Implement pi-agent: MQTT client connection, heartbeat publisher, Chromium launcher/manager, reboot handler, local config cache"
-    status: pending
+    status: completed
   - id: pi-setup
     content: Write Pi setup script and systemd service unit file for the agent
-    status: pending
+    status: completed
 isProject: false
 ---
 

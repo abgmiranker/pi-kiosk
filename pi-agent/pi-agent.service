@@ -1,0 +1,33 @@
+[Unit]
+Description=Pi Kiosk Agent
+After=network-online.target graphical.target
+Wants=network-online.target
+# Restart on failure, including MQTT broker being unavailable at boot
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+
+# Environment file — set MQTT_BROKER_URL, SERVER_URL, etc. here
+EnvironmentFile=/etc/pi-agent/pi-agent.env
+
+WorkingDirectory=/opt/pi-kiosk/pi-agent
+
+ExecStart=/usr/bin/node /opt/pi-kiosk/pi-agent/dist/index.js
+
+# Restart aggressively so Chromium and MQTT come back after transient errors
+Restart=always
+RestartSec=5
+
+# Allow the display to be available (requires graphical.target)
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/pi/.Xauthority
+Environment=NODE_ENV=production
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=pi-agent
+
+[Install]
+WantedBy=graphical.target
